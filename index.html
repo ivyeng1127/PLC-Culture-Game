@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLC 文化拼图挑战 | PLC Culture Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 顶部标题区 -->
+  <header class="site-header">
+    <div class="logo-slot">
+      <img class="logo-img" src="assets/logo.png" alt="PLC Consulting Group logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <span class="logo-placeholder" style="display:none;">PLC</span>
+    </div>
+    <div class="title-block">
+      <h1 class="title-en">PLC Culture Challenge</h1>
+      <h1 class="title-cn">PLC 文化拼图挑战</h1>
+    </div>
+  </header>
+
+  <!-- 模式切换 -->
+  <nav class="mode-select">
+    <button type="button" class="mode-btn is-active" data-mode="match">
+      <span class="btn-en">Memory Match</span>
+      <span class="btn-cn">配对游戏</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="quiz">
+      <span class="btn-en">Scenario Quiz</span>
+      <span class="btn-cn">情境判断题</span>
+    </button>
+  </nav>
+
+  <!-- 支柱选择区 -->
+  <nav class="pillar-select">
+    <button class="pillar-btn" data-pillar="professionalism">
+      <img class="pillar-mascot" src="assets/mascot-fox.svg" alt="Orange fox mascot" />
+      <span class="btn-en">Professionalism</span>
+      <span class="btn-cn">专业思维</span>
+    </button>
+    <button class="pillar-btn" data-pillar="learnability">
+      <img class="pillar-mascot" src="assets/mascot-owl.svg" alt="Mint green owl mascot" />
+      <span class="btn-en">Learnability</span>
+      <span class="btn-cn">持续更新</span>
+    </button>
+    <button class="pillar-btn" data-pillar="credibility">
+      <img class="pillar-mascot" src="assets/mascot-shiba.svg" alt="Sky blue shiba mascot" />
+      <span class="btn-en">Credibility</span>
+      <span class="btn-cn">高效可靠</span>
+    </button>
+    <button class="pillar-btn pillar-btn--all" data-pillar="all">
+      <span class="btn-en">All Challenge</span>
+      <span class="btn-cn">全部挑战</span>
+    </button>
+  </nav>
+
+  <!-- 游戏区域（卡片逻辑下一步实现） -->
+  <main class="game-area" id="game-area">
+    <div class="game-placeholder bilingual">
+      <p class="line-en">Select a pillar above to begin</p>
+      <p class="line-cn">请选择上方的支柱开始挑战</p>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+/* ==========================================================
+   PLC 文化拼图挑战 — 色彩系统（来自 content.md 第二部分）
+   ========================================================== */
+:root {
+  --color-bg: #FFF8EE;            /* 背景主色：奶油薄荷 */
+  --color-card-back: #FF8FA3;     /* 卡片背面：珊瑚粉 */
+  --color-professionalism: #FFB74D; /* 蜜桃橙 */
+  --color-learnability: #4ECDC4;    /* 薄荷绿 */
+  --color-credibility: #5DADE2;     /* 天空蓝 */
+  --color-match: #FFE66D;         /* 配对成功高亮：柠檬黄 */
+  --color-text: #3D3552;          /* 文字主色：深紫灰 */
+
+  --radius-soft: 20px;
+  --shadow-soft: 0 4px 0 rgba(61, 53, 82, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 保险规则：任何设了 display 的 class（比如 .bilingual 的 flex）
+   都不能盖过 hidden 属性，否则 hidden 元素会被误显示 */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 60px;
+}
+
+/* ==========================================================
+   通用双语堆叠规则：英文在上一行，中文在下一行，不左右并排
+   ========================================================== */
+.bilingual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ==========================================================
+   顶部标题区
+   ========================================================== */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.logo-slot {
+  height: 72px;
+  padding: 10px 20px;
+  border-radius: var(--radius-soft);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.logo-placeholder {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 4px solid var(--color-card-back);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--color-card-back);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  height: 100%;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.title-en {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.title-cn {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+/* ==========================================================
+   模式切换（配对游戏 / 情境判断题）
+   ========================================================== */
+.mode-select {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 26px;
+  border: 3px solid var(--color-text);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn:hover {
+  transform: translateY(-2px);
+}
+
+.mode-btn .btn-en {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mode-btn .btn-cn {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.mode-btn.is-active {
+  background: var(--color-text);
+  color: #fff;
+}
+
+/* ==========================================================
+   支柱选择按钮
+   ========================================================== */
+.pillar-select {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.pillar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 130px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radius-soft);
+  background: #fff;
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  border: 3px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.pillar-btn:hover {
+  transform: translateY(-3px);
+}
+
+.pillar-btn:active {
+  transform: translateY(0);
+}
+
+.pillar-mascot {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 2px;
+}
+
+.pillar-btn .btn-en {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.pillar-btn .btn-cn {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.pillar-btn[data-pillar="professionalism"] {
+  border-color: var(--color-professionalism);
+}
+
+.pillar-btn[data-pillar="learnability"] {
+  border-color: var(--color-learnability);
+}
+
+.pillar-btn[data-pillar="credibility"] {
+  border-color: var(--color-credibility);
+}
+
+.pillar-btn--all {
+  background: var(--color-text);
+  color: #fff;
+  border-color: var(--color-text);
+}
+
+.pillar-btn--all .btn-cn {
+  opacity: 0.75;
+}
+
+.pillar-btn.is-active {
+  background: var(--color-match);
+  border-color: var(--color-match);
+}
+
+/* ==========================================================
+   游戏区域容器
+   ========================================================== */
+.game-area {
+  width: 100%;
+  max-width: 900px;
+  min-height: 300px;
+  background: #fff;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 30px 20px;
+}
+
+.game-placeholder {
+  margin: auto;
+  text-align: center;
+  opacity: 0.6;
+  font-size: 1rem;
+}
+
+/* 左对齐版的双语堆叠：用于配对说明这类长句子，比居中更好读 */
+.bilingual-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+
+.game-placeholder p {
+  margin: 4px 0;
+}
+
+.game-placeholder .line-cn {
+  margin-bottom: 14px;
+}
+
+/* ==========================================================
+   记忆配对游戏 — 计分板
+   ========================================================== */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.game-mascots {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.game-mascot {
+  width: 96px;
+  height: auto;
+  filter: drop-shadow(0 4px 0 rgba(61, 53, 82, 0.15));
+}
+
+.game-mascot.is-small {
+  width: 64px;
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 14px 20px;
+  background: var(--color-bg);
+  border-radius: var(--radius-soft);
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 78px;
+}
+
+.score-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+.score-label .line-en {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.score-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-soft);
+  background: var(--color-match);
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.control-btn .line-en {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.control-btn .line-cn {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.control-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.win-banner {
+  text-align: center;
+  padding: 14px;
+  background: var(--color-match);
+  border-radius: var(--radius-soft);
+  font-weight: 800;
+}
+
+/* 吉祥物台词气泡：开始/翻错/鼓励/夸奖 */
+.game-message {
+  align-self: center;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px dashed var(--color-card-back);
+  font-weight: 700;
+}
+
+.game-message .line-en {
+  font-size: 0.95rem;
+}
+
+.game-message .line-cn {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.game-message.pop {
+  animation: message-pop 0.35s ease;
+}
+
+@keyframes message-pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================
+   记忆配对游戏 — 卡片网格与翻转动画
+   ========================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.card-grid.is-locked .memory-card {
+  cursor: not-allowed;
+}
+
+.card-grid.is-locked .card-back {
+  opacity: 0.85;
+}
+
+.memory-card {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  perspective: 1000px;
+}
+
+.memory-card:focus-visible .card-inner {
+  outline: 3px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.memory-card.is-flipped .card-inner,
+.memory-card.is-matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-back {
+  background: var(--color-card-back);
+  font-size: 1.8rem;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  background: var(--pillar-color, var(--color-text));
+  color: #fff;
+  gap: 4px;
+}
+
+.card-front.type-keyword {
+  background: #fff;
+  border: 3px solid var(--pillar-color, var(--color-text));
+  color: var(--color-text);
+}
+
+.card-front .line-en {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.card-front .line-cn {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+.card-type-label {
+  font-size: 0.62rem;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.keyword-text {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.memory-card.is-matched .card-front {
+  box-shadow: 0 0 0 4px var(--color-match), var(--shadow-soft);
+}
+
+/* ==========================================================
+   记忆配对游戏 — 配对成功后的完整说明
+   ========================================================== */
+.match-log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.match-detail {
+  border-left: 6px solid var(--pillar-color, var(--color-text));
+  background: var(--color-bg);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-soft);
+  animation: pop-in 0.3s ease;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.match-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tag-pillar {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--pillar-color, var(--color-text));
+  color: #fff;
+}
+
+.tag-habit {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+}
+
+.detail-name .line-en {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.detail-name .line-cn {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.detail-desc {
+  margin-top: 8px;
+}
+
+.detail-desc .line-en {
+  font-size: 0.95rem;
+}
+
+.detail-desc .line-cn {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* ==========================================================
+   记忆配对游戏 / 情境判断题 — 共用的题目主体外框
+   ========================================================== */
+.quiz-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quiz-question {
+  background: var(--color-bg);
+  border-radius: var(--radius-soft);
+  padding: 20px 24px;
+}
+
+.quiz-question .line-en {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.quiz-question .line-cn {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.quiz-option:disabled {
+  cursor: not-allowed;
+}
+
+.quiz-option.is-correct {
+  background: var(--color-match);
+  border-color: var(--color-match);
+  font-weight: 700;
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--color-card-back);
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.quiz-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================
+   窄屏手机（≤420px）响应式微调
+   ========================================================== */
+@media (max-width: 420px) {
+  .title-en {
+    font-size: 1.3rem;
+  }
+
+  .title-cn {
+    font-size: 1rem;
+  }
+
+  .mode-btn {
+    padding: 8px 16px;
+  }
+
+  .mode-btn .btn-en {
+    font-size: 0.85rem;
+  }
+
+  .pillar-btn {
+    min-width: 0;
+    flex: 1 1 calc(50% - 14px);
+    padding: 12px 10px;
+  }
+
+  .pillar-mascot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 10px;
+  }
+
+  .card-front .line-en {
+    font-size: 0.8rem;
+  }
+
+  .card-front .line-cn {
+    font-size: 0.7rem;
+  }
+
+  .keyword-text {
+    font-size: 0.9rem;
+  }
+
+  .quiz-question {
+    padding: 16px 18px;
+  }
+
+  .scoreboard {
+    gap: 14px;
+    padding: 12px 14px;
+  }
+}

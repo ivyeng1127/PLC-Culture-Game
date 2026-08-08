@@ -1,0 +1,54 @@
+<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chibi orange fox mascot">
+  <!-- tail -->
+  <path d="M45,155 C10,145 5,100 32,78 C58,95 62,132 55,158 Z" fill="#F2994A"/>
+  <path d="M38,92 C48,100 50,120 44,138 Z" fill="#FFF8EE"/>
+
+  <!-- back legs -->
+  <ellipse cx="78" cy="207" rx="16" ry="9" fill="#FFB74D"/>
+  <ellipse cx="122" cy="207" rx="16" ry="9" fill="#FFB74D"/>
+
+  <!-- body -->
+  <ellipse cx="100" cy="167" rx="42" ry="38" fill="#FFB74D"/>
+  <ellipse cx="100" cy="180" rx="25" ry="21" fill="#FFF8EE"/>
+
+  <!-- arms -->
+  <ellipse cx="61" cy="162" rx="11" ry="17" fill="#FFB74D" transform="rotate(-12 61 162)"/>
+  <ellipse cx="139" cy="162" rx="11" ry="17" fill="#FFB74D" transform="rotate(12 139 162)"/>
+
+  <!-- bow tie -->
+  <path d="M93,151 L78,141 L78,161 Z" fill="#FF8FA3"/>
+  <path d="M107,151 L122,141 L122,161 Z" fill="#FF8FA3"/>
+  <circle cx="100" cy="151" r="6" fill="#3D3552"/>
+
+  <!-- head -->
+  <circle cx="100" cy="95" r="55" fill="#FFB74D"/>
+
+  <!-- ears -->
+  <path d="M55,60 L40,14 L80,45 Z" fill="#FFB74D"/>
+  <path d="M145,60 L160,14 L120,45 Z" fill="#FFB74D"/>
+  <path d="M58,52 L50,27 L73,44 Z" fill="#FFF8EE"/>
+  <path d="M142,52 L150,27 L127,44 Z" fill="#FFF8EE"/>
+
+  <!-- muzzle -->
+  <ellipse cx="100" cy="116" rx="30" ry="22" fill="#FFF8EE"/>
+
+  <!-- blush -->
+  <ellipse cx="63" cy="107" rx="10" ry="6" fill="#FF8FA3" opacity="0.6"/>
+  <ellipse cx="137" cy="107" rx="10" ry="6" fill="#FF8FA3" opacity="0.6"/>
+
+  <!-- confident eyebrows -->
+  <path d="M66,71 Q80,62 94,71" stroke="#3D3552" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M106,71 Q120,62 134,71" stroke="#3D3552" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <circle cx="80" cy="92" r="12" fill="#3D3552"/>
+  <circle cx="120" cy="92" r="12" fill="#3D3552"/>
+  <circle cx="83.5" cy="88" r="4" fill="#FFFFFF"/>
+  <circle cx="123.5" cy="88" r="4" fill="#FFFFFF"/>
+
+  <!-- nose -->
+  <path d="M94,119 L106,119 L100,127 Z" fill="#3D3552"/>
+
+  <!-- mouth -->
+  <path d="M90,129 Q100,135 110,129" stroke="#3D3552" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

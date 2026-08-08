@@ -1,0 +1,42 @@
+<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chibi mint green owl mascot">
+  <!-- feet -->
+  <ellipse cx="82" cy="206" rx="14" ry="8" fill="#FFE66D"/>
+  <ellipse cx="118" cy="206" rx="14" ry="8" fill="#FFE66D"/>
+
+  <!-- body -->
+  <ellipse cx="100" cy="132" rx="60" ry="70" fill="#4ECDC4"/>
+  <ellipse cx="100" cy="148" rx="34" ry="42" fill="#FFF8EE"/>
+
+  <!-- wings -->
+  <ellipse cx="46" cy="132" rx="16" ry="34" fill="#3DBDB5" transform="rotate(-12 46 132)"/>
+  <ellipse cx="154" cy="132" rx="16" ry="34" fill="#3DBDB5" transform="rotate(12 154 132)"/>
+
+  <!-- ear tufts -->
+  <path d="M65,64 L54,32 L82,54 Z" fill="#4ECDC4"/>
+  <path d="M135,64 L146,32 L118,54 Z" fill="#4ECDC4"/>
+
+  <!-- eye backgrounds -->
+  <circle cx="78" cy="100" r="30" fill="#FFFFFF"/>
+  <circle cx="122" cy="100" r="30" fill="#FFFFFF"/>
+
+  <!-- curious eyebrows -->
+  <path d="M58,66 Q78,54 98,68" stroke="#3D3552" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M102,68 Q122,54 142,66" stroke="#3D3552" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- pupils -->
+  <circle cx="78" cy="103" r="14" fill="#3D3552"/>
+  <circle cx="122" cy="103" r="14" fill="#3D3552"/>
+  <circle cx="82.5" cy="97" r="5" fill="#FFFFFF"/>
+  <circle cx="126.5" cy="97" r="5" fill="#FFFFFF"/>
+
+  <!-- beak -->
+  <path d="M92,123 L108,123 L100,137 Z" fill="#FFE66D"/>
+
+  <!-- blush -->
+  <ellipse cx="58" cy="120" rx="8" ry="5" fill="#FF8FA3" opacity="0.5"/>
+  <ellipse cx="142" cy="120" rx="8" ry="5" fill="#FF8FA3" opacity="0.5"/>
+
+  <!-- magnifying glass -->
+  <circle cx="166" cy="152" r="16" fill="#EAFBFA" stroke="#3D3552" stroke-width="4"/>
+  <line x1="177" y1="164" x2="191" y2="178" stroke="#3D3552" stroke-width="6" stroke-linecap="round"/>
+</svg>
